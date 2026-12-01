@@ -1,0 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Cube } from '../../solver/cube.mjs';
+import { initTables, solve } from '../../solver/twophase.mjs';
+const kit = '../../rubiks-cube-solver-01-run-20261129-kit';
+const id = process.argv[2] ?? 'i008';
+const maxLength = Number(process.argv[3] ?? 17);
+const nodes = Number(process.argv[4] ?? 100000000);
+const face = readFileSync(join(kit, 'practice/input', id, 'cube.txt'), 'utf8').trim();
+const cube = Cube.fromFacelets(face);
+initTables();
+const t = Date.now();
+const r = solve(cube, { maxLength, nodes, first: false });
+console.log(id, 'maxLength', maxLength, 'nodes', nodes, 'ms', Date.now() - t, 'used', r.nodes, 'len', r.moves?.length ?? -1, r.moves ? r.moves.join(',') : '');
+if (r.moves) console.log(cube.clone().apply(r.moves).isSolved(), r.moves);

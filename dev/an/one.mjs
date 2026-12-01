@@ -1,0 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const m = require('./node_modules/min2phase.js/min2phase.js');
+const kit = '../../rubiks-cube-solver-01-run-20261129-kit';
+const id = process.argv[2] ?? 'i008';
+const depth = Number(process.argv[3] ?? 18);
+const pmax = Number(process.argv[4] ?? 1e7);
+const pmin = Number(process.argv[5] ?? 0);
+const face = readFileSync(join(kit, 'practice/input', id, 'cube.txt'), 'utf8').trim();
+const s = new m.Search();
+const t = Date.now();
+const sol = s.solution(face, depth, pmax, pmin);
+console.log(id, 'depth', depth, 'pmax', pmax, 'pmin', pmin, 'ms', Date.now() - t, sol);
